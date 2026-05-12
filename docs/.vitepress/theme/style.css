@@ -1,0 +1,306 @@
+/* Aplós 风格 — 基于 Aplós 配色 + VitePress 组件 */
+
+/* ===== 覆盖 Aplós 默认强调色为绿色 ===== */
+:root {
+  --color-accent: #55B458;
+  --color-accent-alpha: rgba(85, 180, 88, 0.4);
+  --content-width: 58rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-accent: #6dd16f;
+    --color-accent-alpha: rgba(109, 209, 111, 0.4);
+  }
+}
+
+/* ===== 覆盖 VitePress 品牌色为绿色 ===== */
+:root {
+  --vp-c-brand-1: #489e4b;
+  --vp-c-brand-2: #55B458;
+  --vp-c-brand-3: #6dd16f;
+  --vp-c-brand-soft: rgba(85, 180, 88, 0.14);
+  /* 胶囊导航栏高度覆盖 VitePress 原始导航 */
+  --vp-nav-height: 52px;
+}
+
+.dark {
+  --vp-c-brand-1: #6dd16f;
+  --vp-c-brand-2: #55B458;
+  --vp-c-brand-3: #489e4b;
+  --vp-c-brand-soft: rgba(85, 180, 88, 0.14);
+}
+
+/* ===== 隐藏 VitePress 默认导航栏和页脚 ===== */
+.VPNavBar {
+  display: none !important;
+}
+
+.VPFooter {
+  display: none !important;
+}
+
+/* ===== 胶囊导航栏 ===== */
+.aplos-nav {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  background-color: var(--color-header);
+  backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border: 0.4px solid var(--color-border);
+  border-radius: 2.5rem;
+  padding: 0.0625rem 1.5625rem;
+  max-width: 90%;
+}
+
+.aplos-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aplos-nav ul li {
+  display: inline-block;
+}
+
+.aplos-nav ul li#nav-title {
+  position: relative;
+  margin-inline-end: 1.8rem;
+}
+
+.aplos-nav ul li#nav-title a {
+  transform: scale(1);
+  transition: transform 100ms ease;
+  margin: 0.5rem 0.3125rem;
+  color: var(--color-text);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -0.0325rem;
+  text-decoration: none;
+}
+
+.aplos-nav ul li#nav-title a:hover {
+  text-decoration: underline 0.075rem solid var(--color-accent);
+}
+
+.aplos-nav ul li#nav-title a:active {
+  transform: scale(0.9);
+}
+
+.aplos-nav ul li#nav-title::after {
+  position: absolute;
+  top: 0;
+  right: -1.25rem;
+  margin: 0;
+  background-color: var(--color-border);
+  width: 0.0625rem;
+  height: 100%;
+  content: "";
+}
+
+.aplos-nav ul li a {
+  display: block;
+  transform: scale(1);
+  transition: color 0.7s ease, transform 100ms ease;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: -0.015rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.aplos-nav ul li a:hover {
+  color: var(--color-accent);
+}
+
+.aplos-nav ul li a:active {
+  transform: scale(0.9);
+  color: var(--color-accent);
+}
+
+.aplos-nav ul li a.active {
+  color: var(--color-accent);
+}
+
+/* ===== 页脚 ===== */
+#aplos-footer {
+  position: relative;
+  margin: 0 0.625rem 0.625rem;
+  margin-right: auto;
+  margin-left: auto;
+  border-top: 0.0625rem solid var(--color-border);
+  padding: 1.25rem;
+  max-width: var(--content-width);
+  text-align: center;
+}
+
+#aplos-footer a {
+  color: var(--color-accent);
+  font-weight: 700;
+  text-decoration: underline 0.0875rem;
+  transition: var(--transition);
+  border-radius: var(--rounded-xs);
+  background-color: var(--color-background-second);
+  padding: 0.18rem 0.3rem;
+}
+
+#aplos-footer a:hover {
+  background-color: var(--color-accent);
+  color: var(--color-background);
+}
+
+#aplos-footer p {
+  margin: 0;
+  margin-top: 0.625rem;
+}
+
+#aplos-footer #copyright,
+#aplos-footer #powered {
+  font-weight: 500;
+}
+
+#aplos-footer #powered {
+  color: var(--color-text-secondary);
+}
+
+#aplos-footer small {
+  display: block;
+  margin-top: 0.625rem;
+}
+
+/* ===== VitePress 内容区域 ===== */
+
+/* 首页 Hero */
+.VPHero .name {
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.VPHero .tagline {
+  color: var(--color-text-secondary);
+}
+
+/* 首页按钮 */
+.VPButton.brand {
+  border-radius: 8px !important;
+}
+
+.VPButton.alt {
+  border-radius: 8px !important;
+}
+
+/* 特性卡片 */
+.VPFeature {
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--rounded-sm) !important;
+  transition: all 0.25s ease !important;
+  background: var(--color-background-second) !important;
+}
+
+.VPFeature:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: var(--base-shadow) !important;
+  border-color: var(--color-accent) !important;
+}
+
+/* 侧边栏 */
+.VPSidebar {
+  border-right: 1px solid var(--color-border) !important;
+}
+
+/* 文档排版 */
+.vp-doc h1 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.vp-doc h2 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.vp-doc h3 {
+  font-weight: 600;
+}
+
+/* 代码块 */
+.vp-doc div[class*='language-'] {
+  border-radius: var(--rounded-sm) !important;
+  border: 1px solid var(--color-border);
+}
+
+/* 表格 */
+.vp-doc table {
+  display: table !important;
+  width: 100%;
+  table-layout: fixed;
+  border-radius: var(--rounded-sm) !important;
+  border: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc th {
+  background-color: var(--vp-c-bg-soft) !important;
+}
+
+.vp-doc tr:nth-child(2n) {
+  background-color: var(--vp-c-bg-soft);
+}
+
+/* 引用块 */
+.vp-doc blockquote {
+  border-left: 3px solid var(--color-accent) !important;
+  background: var(--color-background-second) !important;
+  border-radius: 0 8px 8px 0 !important;
+  color: var(--color-text-secondary);
+}
+
+/* 链接 */
+.vp-doc a {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.vp-doc a:hover {
+  color: var(--color-accent);
+}
+
+/* 搜索框 */
+.VPLocalSearchBox .shell {
+  border-radius: var(--rounded-sm) !important;
+  border: 2px solid var(--color-border) !important;
+}
+
+/* 文档页脚 */
+.VPDocFooter {
+  border-top: 1px solid var(--color-border);
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+}

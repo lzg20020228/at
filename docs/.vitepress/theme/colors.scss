@@ -1,0 +1,5 @@
+// 绿色配色方案 — 基于 Aplós 颜色系统
+// 先定义 $color-accent，再导入 Aplós 的颜色生成函数
+$color-accent: #55B458;
+@use "sass:color";
+@import "aplos/src/styles/color";
